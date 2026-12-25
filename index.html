@@ -1,0 +1,262 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Museverse — All your Muse accounts, one place</title>
+<style>
+*{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0a151b;color:#f2f7f8}
+a{color:#2dd4bf}button{font:inherit;cursor:pointer;border:0;color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:22px 18px 110px}
+header{display:flex;align-items:center;gap:14px}.logo{width:58px;height:58px;border-radius:50%;background:#2dd4bf;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800}
+h1{margin:0;font-size:34px}.sub{color:#a7b8bf;margin-top:2px}.pro{margin-left:auto;background:#6366f1;color:#fff;padding:7px 16px;border-radius:999px;font-weight:700;font-size:13px}
+.card{background:#12242e;border:1px solid #29414b;border-radius:28px;padding:24px;margin-top:20px}
+.hero{display:flex;justify-content:space-between;gap:20px;align-items:center}.hero h2{font-size:32px;margin:0 0 8px}.hero p{color:#a7b8bf;margin:0}
+.biglogo{width:110px;height:110px;flex:0 0 auto;border-radius:50%;background:#2dd4bf;display:grid;place-items:center;font-size:52px;font-weight:800;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#1d333e;border-radius:22px;padding:20px 10px;line-height:1.35;margin-top:22px;text-align:center}
+.stats b{font-size:26px;display:block}.stats span{color:#a7b8bf}.green{color:#34d399}
+h3{font-size:26px;margin:30px 0 14px}.rowhead{display:flex;align-items:center;justify-content:space-between}.link{background:none;color:#818cf8;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{background:#12242e;border:1px solid #29414b;border-radius:24px;padding:20px 10px;text-align:center;font-weight:650}
+.tile:hover{border-color:#2dd4bf}.ic{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:#1d333e;display:grid;place-items:center;font-size:28px}
+.ic.indigo{background:#6366f1;color:#fff}.badge{background:#6366f1;color:#fff;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700}
+.badge.teal{background:#14b8a6}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#1d333e;border-radius:999px;padding:6px;margin:18px 0}
+.tabs button{background:none;padding:12px;border-radius:999px;color:#a7b8bf;font-weight:700}.tabs button.on{background:#6366f1;color:#fff}
+input,select,textarea{width:100%;background:#12242e;border:1px solid #29414b;color:#f2f7f8;border-radius:16px;padding:14px 16px;font:inherit}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.primary{background:#6366f1;color:#fff;padding:16px;border-radius:18px;font-weight:800}.ghost{background:#12242e;border:1px solid #29414b;padding:16px;border-radius:18px;font-weight:800}.danger{color:#f87171}
+.acctlist{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.acctlist>*{min-width:0}.tile{min-width:0;overflow-wrap:break-word}.acct{display:flex;gap:18px;background:#12242e;border:1px solid #29414b;border-radius:26px;padding:20px;align-items:center;height:100%}
+.avatar{position:relative;width:88px;height:88px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:800;color:#fff}
+.serial{position:absolute;top:-4px;left:-8px;background:#6366f1;font-size:13px;padding:3px 9px;border-radius:999px}
+.dot{position:absolute;right:2px;bottom:4px;width:14px;height:14px;border-radius:50%;background:#9aa5b8;border:2px solid #12242e}.dot.on{background:#34d399}
+.acct h4{margin:0 0 8px;font-size:25px;word-break:break-word}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#1d333e;color:#a7b8bf;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:650}.chip.svc{color:#818cf8}
+.meta{color:#a7b8bf;margin-top:9px;line-height:1.45}.menu{margin-left:auto;background:none;font-size:26px;padding:10px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#172a33;border-top:1px solid #29414b;display:grid;grid-template-columns:repeat(5,1fr);padding:8px max(8px,calc((100vw - 1180px)/2));z-index:5}
+nav button{background:none;color:#a7b8bf;padding:9px 2px;border-radius:16px;font-weight:700}nav button.on{color:#818cf8;background:#1d333e}nav small{display:block;font-size:20px}
+dialog{background:#172a33;color:#f2f7f8;border:1px solid #29414b;border-radius:24px;max-width:520px;width:calc(100% - 32px);padding:24px}
+dialog::backdrop{background:#000a}label{display:block;margin:13px 0 6px;color:#a7b8bf;font-weight:650}
+.menuitems{display:grid;gap:8px}.menuitems button{background:#1d333e;text-align:left;padding:14px;border-radius:14px;font-weight:650}
+.hidden{display:none}.note{color:#a7b8bf;line-height:1.55}.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#2dd4bf;color:#06231f;padding:12px 20px;border-radius:999px;font-weight:800;display:none;z-index:9}
+@media(max-width:640px){.wrap{padding:16px 14px 104px}h1{font-size:28px}.logo{width:50px;height:50px}.hero h2{font-size:25px}.biglogo{width:76px;height:76px;font-size:36px}.stats b{font-size:20px}.stats span{font-size:12px}.grid{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr);gap:9px}.tile{padding:14px 4px;font-size:13px}.ic{width:48px;height:48px;font-size:22px}.acct{gap:12px;padding:16px}.avatar{width:68px;height:68px;font-size:32px}.acct h4{font-size:21px}.actions{grid-template-columns:1fr 1fr}.about-actions{grid-template-columns:1fr!important}.about-actions button{width:100%;white-space:normal;line-height:1.35}}
+body.light{background:#e8f3f5;color:#17202a}body.light .card,body.light .tile,body.light .acct,body.light input,body.light select,body.light textarea{background:#fff;border-color:#dce8ec;color:#17202a}
+body.light .sub,body.light .hero p,body.light .meta,body.light .note{color:#64748b}body.light .stats,body.light .tabs,body.light .chip{background:#eef2f7}
+
+.ic svg{display:block}nav small{display:grid;place-items:center;margin-bottom:2px}
+.brand,.sidefoot,.sidecard{display:none}
+@media(min-width:900px){
+ body{padding-left:292px}
+ nav{left:0;right:auto;top:0;bottom:0;width:292px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:8px;padding:28px 20px;border-top:0;border-right:1px solid #29414b}
+ .brand{display:flex;align-items:center;gap:12px;padding:2px 4px 10px;min-width:0}.brand .logo{width:52px;height:52px;flex:0 0 52px;font-size:25px}.brand>div{min-width:0}.brand b{font-size:22px;display:block;white-space:nowrap}.brand span{color:#a7b8bf;font-size:13px;line-height:1.4;display:block;overflow-wrap:break-word}.sidecard{display:block;background:#1d333e;border:1px solid #29414b;border-radius:20px;padding:16px;margin-top:18px}.sidecard b{font-size:16px}.sidecard p{color:#a7b8bf;font-size:13px;line-height:1.5;margin:8px 0 12px}.sidecard button{width:100%;margin-top:8px;padding:12px;border-radius:14px;font-weight:800}.sidecard .primary{background:#6366f1;color:#fff}.sidecard .ghost{background:#12242e;border:1px solid #29414b}
+ .sidefoot{display:block;margin-top:auto;color:#a7b8bf;font-size:13px;line-height:1.5;padding:14px 8px;border-top:1px solid #29414b}
+ nav button{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;font-size:17px}
+ nav small{margin:0}
+ .wrap{width:100%;max-width:1440px;margin:0 auto;padding:36px 42px 64px}
+ .homehead{display:none}
+ .grid{grid-template-columns:repeat(3,1fr)} .acct h4{font-size:23px}
+}
+@media(min-width:1100px){
+ .acctlist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #quick{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .hero h2{font-size:38px}
+}
+
+.videocard{border:2px solid #2dd4bf;background:linear-gradient(135deg,#14313d,#1b2a4a);text-align:left}
+.videocard,.workspacecard{padding:28px}.videocard .note,.workspacecard .note{margin:10px 0 0;line-height:1.55}
+.videocard h2,.workspacecard h2{font-size:36px;margin:12px 0 0}.videocard .bigbtn,.workspacecard .bigbtn{width:100%;padding:22px;font-size:22px;border-radius:20px;margin-top:20px}
+nav button{font-size:15px;line-height:1.25}nav small{margin-bottom:4px}
+.accthead h1{font-size:42px}.sideextra{display:none}
+@media(max-width:899px){nav button{font-size:14px;padding:8px 1px}.videocard h2,.workspacecard h2{font-size:30px}}
+@media(min-width:900px){.sideextra{display:block;background:#12242e;border:1px solid #29414b;border-radius:20px;padding:16px;margin-top:14px}.sideextra b{font-size:16px}.sideextra p,.sideextra li{color:#a7b8bf;font-size:13px;line-height:1.55}.sideextra ul{margin:8px 0;padding-left:18px}.sideextra button{width:100%;padding:12px;border-radius:14px;font-weight:800;margin-top:8px}}
+
+.cta-tap{display:none}
+@media(max-width:899px){.cta-click{display:none}.cta-tap{display:inline}}
+.sideabout{display:none}
+@media(min-width:900px){nav{justify-content:space-between}.sidefoot{margin-top:0}.sideabout{display:block;background:#1d333e;border:1px solid #2dd4bf;border-radius:20px;padding:16px;margin-top:14px}.sideabout b{font-size:16px}.sideabout p{color:#a7b8bf;font-size:13px;line-height:1.5;margin:8px 0 12px}.sideabout button{width:100%;margin-top:8px;padding:12px;border-radius:14px;font-weight:800}}
+.acctbottom{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
+@media(min-width:1100px){.acctbottom{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="wrap">
+<section id="view-home">
+<header class="homehead"><div class="logo" aria-hidden="true">▶</div><div><h1>Museverse</h1><div class="sub">All your Muse accounts, one place</div></div><span class="pro">PRO</span></header>
+<div class="card"><div class="hero"><div><h2>Your Digital Workspace</h2><p>Tap an account to open its chat.</p></div><div class="biglogo" aria-hidden="true">▶</div></div>
+<div class="stats"><div><b id="st-total">4/32</b><span>Total</span></div><div><b class="green" id="st-conn">0</b><span>Opened</span></div><div><b id="st-off">4</b><span>Not opened</span></div><div><b>Off</b><span>Keep-Alive</span></div></div></div>
+<div class="card videocard"><span class="badge teal">VIDEO STUDIO</span><h2>Video Studio</h2><p class="note" style="font-size:18px">Watch Atlas Explained videos and subscribe for new uploads.</p><button class="primary bigbtn" onclick="window.open('https://www.youtube.com/@AtlasExplainedDaily','_blank')"><span class="cta-click">▶ Click to watch Atlas Explained videos</span><span class="cta-tap">▶ Tap to watch Atlas Explained videos</span></button><button class="ghost bigbtn" onclick="window.open('https://www.youtube.com/@AtlasExplainedDaily','_blank')">Subscribe on YouTube — Atlas Explained</button></div>
+<div class="card workspacecard"><span class="badge">WORKSPACE</span><h2>Workspace</h2><p class="note" style="font-size:18px">All your Muse, ChatGPT, Gemini and Claude profiles in one place.</p><button class="primary bigbtn" onclick="go('accounts')">Open Workspace Accounts</button><button class="ghost bigbtn" onclick="openAdd()">+ Add Account</button></div>
+<div class="rowhead"><h3>Quick Actions</h3><button class="link" onclick="go('accounts')">Manage all →</button></div>
+<div class="grid" id="quick"></div>
+<div class="rowhead"><h3>Phase 2 Tools</h3><span class="badge">NEW in v27</span></div><div class="grid4" id="phase2"></div>
+<div class="rowhead"><h3>Health &amp; Workflows</h3><span class="badge">NEW in v27</span></div><div class="grid4" id="health"></div>
+<h3 id="your-accounts">Your Accounts</h3><div id="home-list" class="acctlist"></div>
+<button class="primary" style="width:100%" onclick="openAdd()">+ Add Account</button>
+<div class="card" style="text-align:center"><div class="biglogo" style="margin:auto;width:76px;height:76px;font-size:36px">▶</div><h3 style="margin:12px 0 4px">About Museverse</h3><p class="note">Version 13 design — full website<br>All your Muse accounts, one place. No password is ever saved.</p><div class="actions about-actions"><button class="primary" onclick="window.open('https://www.youtube.com/@AtlasExplainedDaily','_blank')"><span class="cta-click">▶ Click to watch Atlas Explained videos</span><span class="cta-tap">▶ Tap to watch Atlas Explained videos</span></button><button class="ghost" onclick="window.open('https://www.youtube.com/@AtlasExplainedDaily','_blank')">Subscribe on YouTube — Atlas Explained</button></div></div>
+<p class="note">Free full website of Museverse v13 design. Profiles are saved only in this browser (localStorage). No password is stored. Opening an account opens the official service in a new tab — this website cannot isolate logins like the Android app; use separate browser profiles for separate sessions. Desktop/Mobile is a saved preference only; a website cannot change another site's device mode.</p>
+</section>
+
+<section id="view-accounts" class="hidden">
+<div class="rowhead accthead"><div><h1>Accounts</h1><div class="sub">Workspace Accounts · Pipeline &amp; Planner tools, then every account profile · <span id="acct-count">4/32 profiles</span></div></div><span class="badge teal">NEW in v27</span></div>
+<div class="grid4" style="margin-top:18px" id="pipe"></div>
+<div class="tabs" id="tabs"></div>
+<input id="search" placeholder="Search profiles" oninput="render()">
+<div class="actions"><button class="primary" onclick="openAdd()">+ Add Account</button><button class="ghost danger" id="delmulti" onclick="toggleMulti()">Delete Multiple</button></div>
+<div id="acct-list" class="acctlist"></div>
+<div class="acctbottom">
+<div class="card" style="margin-top:0"><h3 style="margin-top:0">Workspace tips</h3><p class="note">• Pin your main account so it stays first.<br>• Clone a profile for a second empty slot — login is never copied.<br>• Use All / Work / Personal / Labour tabs and search to find profiles fast.<br>• Separate logins on the same service need separate browser profiles.</p><div class="actions"><button class="primary" onclick="openAdd()">+ Add Account</button><button class="ghost" onclick="exportData()">Export backup</button></div></div>
+<div class="card videocard" style="margin-top:0"><span class="badge teal">VIDEO STUDIO</span><h2 style="font-size:28px">About &amp; Subscribe</h2><p class="note">Museverse — all your Muse accounts, one place. No password is ever saved.</p><button class="primary bigbtn" style="font-size:18px;padding:16px" onclick="window.open('https://www.youtube.com/@AtlasExplainedDaily','_blank')"><span class="cta-click">▶ Click to watch Atlas Explained videos</span><span class="cta-tap">▶ Tap to watch Atlas Explained videos</span></button><button class="ghost bigbtn" style="font-size:18px;padding:16px" onclick="window.open('https://www.youtube.com/@AtlasExplainedDaily','_blank')">Subscribe on YouTube — Atlas Explained</button></div>
+</div>
+<div class="acctbottom">
+<div class="card" style="margin-top:0"><h3 style="margin-top:0">Backup &amp; safety</h3><p class="note">Export a backup before changing phones or browsers. Import restores profiles, prompts and tasks. Passwords are never in the backup — they are never saved here.</p><div class="actions"><button class="primary" onclick="exportData()">Export backup</button><button class="ghost" onclick="go('about')">Import / About</button></div></div>
+<div class="card" style="margin-top:0"><h3 style="margin-top:0">Health &amp; Privacy</h3><p class="note">Profiles stay in this browser (localStorage). No tracking, no password storage. Opening an account goes to the official service in a new tab; separate logins need separate browser profiles.</p><div class="actions"><button class="ghost" onclick="health()">Health check</button><button class="ghost" onclick="privacy()">Privacy</button></div></div>
+</div>
+<div class="card"><h3 style="margin-top:0">More tools</h3><p class="note">Broadcast one message to every account, compare two accounts side by side, plan tasks, or make titles — all free, all in this browser.</p><div class="actions"><button class="primary" onclick="go('broadcast')">Broadcast</button><button class="ghost" onclick="go('compare')">Compare</button></div><div class="actions"><button class="ghost" onclick="tasks()">Planner</button><button class="ghost" onclick="titlePack()">Title Pack</button></div></div>
+</section>
+
+<section id="view-tools" class="hidden"><h1 id="tools-title">Tools</h1><div class="card" id="tools-body"></div></section>
+
+<section id="view-about" class="hidden">
+<h1>About</h1><div class="card" style="text-align:center"><div class="biglogo" style="margin:auto" aria-hidden="true">▶</div><h2>Museverse</h2><p class="note">Version 13 design — full website<br>All your Muse accounts, one place.</p><button class="ghost" style="margin-bottom:12px" onclick="window.open('https://www.youtube.com/@AtlasExplainedDaily','_blank')"><span class="cta-click">▶ Click to watch Atlas Explained videos</span><span class="cta-tap">▶ Tap to watch Atlas Explained videos</span></button><br>
+<p class="note">Passwords are never saved here. Profiles live in this browser's localStorage only.</p>
+<button class="primary" onclick="window.open('https://www.youtube.com/@AtlasExplainedDaily','_blank')">▶ Subscribe on YouTube — Atlas Explained</button></div>
+<div class="card"><h3 style="margin-top:0">Backup</h3><div class="actions"><button class="ghost" onclick="exportData()">Export profiles</button><button class="ghost" onclick="document.getElementById('importfile').click()">Import profiles</button></div>
+<input type="file" id="importfile" accept=".json" class="hidden" onchange="importData(event)">
+<button class="ghost" style="width:100%" onclick="toggleTheme()">Switch light / dark theme</button></div>
+</section>
+</div>
+
+<nav id="nav"></nav><div class="toast" id="toast"></div>
+
+<dialog id="dlg"><h2 id="dlg-title">Add Account</h2>
+<label>Profile name</label><input id="f-name" placeholder="e.g. Laptop Brave">
+<label>Service</label><select id="f-service"><option>Muse</option><option>ChatGPT</option><option>Gemini</option><option>Claude</option><option>Custom</option></select>
+<label>Group</label><select id="f-group"><option>Personal</option><option>Work</option><option>Labour</option></select>
+<label>URL (Custom only, https)</label><input id="f-url" placeholder="https://example.com">
+<div class="actions"><button class="ghost" onclick="dlg.close()">Cancel</button><button class="primary" onclick="saveProfile()">Save</button></div></dialog>
+
+<dialog id="menu"><h2 id="menu-title">Account</h2><div class="menuitems" id="menu-items"></div>
+<button class="ghost" style="width:100%;margin-top:12px" onclick="menu.close()">Close</button></dialog>
+
+<script>
+const SERVICES={Muse:'https://muse.ai',ChatGPT:'https://chatgpt.com',Gemini:'https://gemini.google.com',Claude:'https://claude.ai'};
+const COLORS=['#3aa99e','#e06c7a','#e09a3e','#4a90d9','#8b7fd4','#4caf7d','#d96ba8','#c9a227'];
+let S=JSON.parse(localStorage.getItem('museverse-web-v2')||'null');
+if(!S){S={profiles:[['Mahmud Hasan — Laptop Brave Main','Muse','Work'],['ChatGPT','ChatGPT','Personal'],['Gemini','Gemini','Personal'],['Claude','Claude','Labour']].map((a,i)=>({id:Date.now()+i,name:a[0],service:a[1],group:a[2],url:'',opened:false,last:'Never',pinned:false,mode:'Mobile'})),prompts:[],tasks:[],theme:'dark'};save()}
+let tab='All',multi=false,selected=new Set(),editing=null,current=null;
+function save(){localStorage.setItem('museverse-web-v2',JSON.stringify(S))}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){let a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Copied')}}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+const IC={
+home:'<path d="M4 11l8-7 8 7v9h-6v-6H10v6H4z"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5S14.7 16.4 15.5 20z"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.7c2.8.2 4.8 2 5.5 5.3h-4"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/>',
+theme:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 1 0-18z" fill="currentColor" stroke="none"/>',
+music:'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
+bolt:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>',
+group:'<circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/>',
+radio:'<circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.8 4.8a10.3 10.3 0 0 0 0 14.4M19.2 4.8a10.3 10.3 0 0 1 0 14.4"/>',
+play:'<path d="M7 4l13 8-13 8z"/>',
+proxy:'<circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h6M6 9v6M18 9v6M9 18h6"/>',
+heart:'<path d="M12 20S4 15 4 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20z"/>',
+lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+focus:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+spark:'<path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/>',
+check:'<path d="M4 12.5l5 5L20 6.5"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/>',
+dots:'<circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/>'};
+function icon(n){return `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||IC.star}</svg>`}
+const NAV=[['home','Home','home'],['users','Accounts','accounts'],['radio','Broadcast','broadcast'],['group','Compare','compare'],['dots','More','more']];
+document.getElementById('nav').innerHTML='<div class="brand"><div class="logo" aria-hidden="true">▶</div><div><b>Museverse</b><span>All your Muse accounts, one place</span></div></div>'+NAV.map(n=>`<button data-v="${n[2]}" onclick="go('${n[2]}')"><small>${icon(n[0])}</small>${n[1]}</button>`).join('')+'<div class="sidecard"><b>Video Studio</b><p>Watch Atlas Explained videos and subscribe for new uploads.</p><button class="primary" onclick="window.open(\'https://www.youtube.com/@AtlasExplainedDaily\',\'_blank\')"><span class="cta-click">▶ Click to watch Atlas Explained videos</span><span class="cta-tap">▶ Tap to watch Atlas Explained videos</span></button><button class="ghost" onclick="window.open(\'https://www.youtube.com/@AtlasExplainedDaily\',\'_blank\')">Subscribe on YouTube</button></div><div class="sideextra"><b>Workspace</b><p>Workspace Accounts — all profiles in one place.</p><ul><li>4 starter profiles, max 32</li><li>Add · Clone · Pin · Search</li><li>Broadcast · Compare · Planner</li><li>Export / Import backup</li></ul><button class="ghost" onclick="go(\'accounts\')">Open Workspace Accounts</button><button class="ghost" onclick="openAdd()">+ Add Account</button><p>Profiles stay in this browser. No password storage.</p></div><div class="sideextra"><b>Workspace Stats</b><ul><li>Total profiles: 4/32</li><li>Opened: 0 · Not opened: 4</li><li>Keep-Alive: Off</li><li>All tab shows every profile</li></ul><button class="ghost" onclick="go(\'accounts\')">Open Accounts</button></div><div class="sideextra"><b>Quick Tools</b><ul><li>Voice · Prompts · Themes</li><li>Broadcast · Compare</li><li>Planner · Title Pack</li><li>Export / Import backup</li></ul><button class="ghost" onclick="go(\'more\')">Open More Tools</button></div><div class="sideabout"><b>About Museverse</b><p>All your Muse accounts, one place. No password is ever saved.</p><button class="primary" onclick="window.open(\'https://www.youtube.com/@AtlasExplainedDaily\',\'_blank\')">▶ Click to watch Atlas Explained videos</button><button class="ghost" onclick="window.open(\'https://www.youtube.com/@AtlasExplainedDaily\',\'_blank\')">Subscribe on YouTube</button></div><div class="sidefoot">Free website<br>No password storage<br>Profiles stay in this browser</div>';
+function go(v){
+ if(v==='broadcast')return tool('Broadcast','<p class="note">Write one message, copy it, paste into each account.</p><textarea id="bc" rows="4" placeholder="Broadcast text"></textarea><div class="actions"><button class="primary" onclick="copyText(document.getElementById(\'bc\').value)">Copy Broadcast Text</button><button class="ghost" onclick="go(\'accounts\')">Open Accounts</button></div>');
+ if(v==='compare')return tool('Compare','<p class="note">Tick two accounts, then open both in new tabs side by side.</p>'+S.profiles.map((p,i)=>`<label style="color:inherit"><input type="checkbox" class="cmp" value="${i}" style="width:auto"> ${esc(p.name)} — ${esc(p.service)}</label>`).join('')+'<button class="primary" style="width:100%;margin-top:14px" onclick="openCompare()">Open selected accounts</button>');
+ if(v==='more')v='about';
+ ['home','accounts','tools','about'].forEach(x=>document.getElementById('view-'+x).classList.toggle('hidden',x!==v));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='about'&&b.dataset.v==='more')));
+ window.scrollTo(0,0);render();
+}
+function openCompare(){let x=[...document.querySelectorAll('.cmp:checked')];if(x.length<2)return toast('Tick at least two accounts');x.slice(0,2).forEach(c=>openProfile(+c.value))}
+function tool(title,html){document.getElementById('tools-title').textContent=title;document.getElementById('tools-body').innerHTML=html;go('tools')}
+function tile(ic,label,fn,indigo){return `<button class="tile" onclick="${fn}"><div class="ic ${indigo?'indigo':''}">${icon(ic)}</div>${label}</button>`}
+document.getElementById('quick').innerHTML=
+ tile('users','Accounts',"go('accounts')")+tile('mic','Voice',"voice()")+tile('star','Prompts',"prompts()")+
+ tile('theme','Themes',"toggleTheme()")+tile('music','Sounds',"sounds()")+tile('bolt','Automation',"automation()");
+document.getElementById('phase2').innerHTML=
+ tile('group','Group',"go('compare')",1)+tile('radio','Broadcast',"go('broadcast')",1)+tile('play','Media Tools',"mediaTools()",1)+tile('proxy','Proxy Pool',"proxyInfo()",1);
+document.getElementById('health').innerHTML=
+ tile('heart','Health',"health()",1)+tile('lock','Privacy',"privacy()",1)+tile('focus','Focus',"focusTimer()",1)+tile('check','Planner',"tasks()",1);
+document.getElementById('pipe').innerHTML=
+ tile('grid','Pipeline',"tasks()",1)+tile('spark','Title Pack',"titlePack()",1)+tile('check','Planner',"tasks()",1)+tile('user','Demo / Sale',"demoInfo()",1);
+let timers=[],lastVoice='';
+function automation(){tool('Automation','<p class="note">Set a local reminder in this browser tab. It is not a server automation and stops if the tab closes.</p><input id="am" type="number" min="1" value="30"><label>Reminder text</label><input id="at" value="Check Museverse accounts"><button class="primary" style="width:100%;margin-top:12px" onclick="setReminder()">Start reminder</button>')}
+function setReminder(){let m=Math.max(1,+document.getElementById('am').value||30),t=document.getElementById('at').value;timers.push(setTimeout(()=>{sounds();toast(t)},m*60000));toast('Reminder set for '+m+' minutes')}
+function focusTimer(){tool('Focus','<p class="note">25-minute focus timer in this tab.</p><h2 id="ft">25:00</h2><button class="primary" style="width:100%" onclick="startFocus()">Start focus</button>')}
+function startFocus(){let end=Date.now()+25*60000;let iv=setInterval(()=>{let r=Math.max(0,end-Date.now()),e=document.getElementById('ft');if(!e)return clearInterval(iv);e.textContent=String(Math.floor(r/60000)).padStart(2,'0')+':'+String(Math.floor(r/1000)%60).padStart(2,'0');if(!r){clearInterval(iv);sounds();toast('Focus done')}},500);toast('Focus started')}
+function voice(){let r=window.SpeechRecognition||window.webkitSpeechRecognition;if(!r)return toast('Voice input not supported in this browser');
+ let rec=new r();rec.lang='bn-BD';rec.onresult=e=>{lastVoice=e.results[0][0].transcript;tool('Voice','<p class="note">'+esc(lastVoice)+'</p><button class="primary" style="width:100%" onclick="copyText(lastVoice)">Copy transcript</button>')};rec.onerror=()=>toast('Voice failed');rec.start();toast('Listening…')}
+function sounds(){let a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.25);toast('Notification sound played')}
+function prompts(){tool('Prompts','<textarea id="pr" rows="3" placeholder="New prompt"></textarea><button class="primary" style="width:100%;margin:10px 0" onclick="S.prompts.push(document.getElementById(\'pr\').value);save();prompts()">+ Add Prompt</button>'+S.prompts.map((p,i)=>`<div class="card">${esc(p)}<div class="actions"><button class="ghost" onclick="copyText(S.prompts[${i}])">Copy</button><button class="ghost danger" onclick="S.prompts.splice(${i},1);save();prompts()">Delete</button></div></div>`).join(''))}
+function tasks(){tool('Planner & Tasks','<input id="tk" placeholder="New task"><button class="primary" style="width:100%;margin:10px 0" onclick="S.tasks.push({t:document.getElementById(\'tk\').value,done:false});save();tasks()">+ Add Task</button>'+S.tasks.map((t,i)=>`<div class="card"><label style="color:inherit"><input type="checkbox" style="width:auto" ${t.done?'checked':''} onchange="S.tasks[${i}].done=this.checked;save()"> ${esc(t.t)}</label></div>`).join(''))}
+function titlePack(){tool('Title Pack','<input id="tp" placeholder="Topic"><button class="primary" style="width:100%;margin:10px 0" onclick="makeTitles()">Make titles</button><pre id="tpout" class="note"></pre>')}
+function makeTitles(){let v=document.getElementById('tp').value.trim();if(!v)return toast('Topic needed');let out=[v+' — Full Explained','Why '+v+'?',v+' in 60 Seconds'].join(String.fromCharCode(10));document.getElementById('tpout').textContent=out;copyText(out)}
+function mediaTools(){tool('Media Tools','<p class="note">Pick an image to preview and download a resized copy (max 1080px wide), done locally.</p><input type="file" accept="image/*" onchange="resizeImg(event)"><div id="mi"></div>')}
+function resizeImg(e){let f=e.target.files[0],img=new Image();img.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,1080/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);document.getElementById('mi').innerHTML=`<img src="${c.toDataURL('image/png')}" style="max-width:100%;border-radius:16px;margin-top:12px"><a href="${c.toDataURL('image/png')}" download="resized.png"><button class="primary" style="width:100%;margin-top:10px">Download resized</button></a>`};img.src=URL.createObjectURL(f)}
+function proxyInfo(){tool('Proxy Pool','<p class="note">A website cannot route another site through a proxy or isolate its login. For separate sessions use separate browser profiles, or the Museverse Android app where each profile has its own session.</p>')}
+function demoInfo(){tool('Demo / Sale','<p class="note">Demo profiles are the four starter profiles (Muse, ChatGPT, Gemini, Claude). Rename, clone or delete them freely — changes save in this browser.</p><button class="primary" style="width:100%" onclick="go(\'accounts\')">Open Accounts</button>')}
+function health(){tool('Health',`<p class="note">Profiles: ${S.profiles.length}/32<br>Opened at least once: ${S.profiles.filter(p=>p.opened).length}<br>Storage: this browser localStorage<br>Passwords stored: never</p>`)}
+function privacy(){tool('Privacy','<p class="note">No password storage. No tracking. Profile names and settings stay in this browser. Opening an account goes to the official service site in a new tab.</p>')}
+function toggleTheme(){S.theme=S.theme==='dark'?'light':'dark';save();applyTheme();toast(S.theme+' theme')}
+function applyTheme(){document.body.classList.toggle('light',S.theme==='light')}
+function card(p,i){let serial=S.profiles.indexOf(p)+1;
+ return `<div class="acct"><div class="avatar" style="background:${COLORS[i%COLORS.length]}"><span class="serial">#${serial}</span>◎<span class="dot ${p.opened?'on':''}"></span></div>
+ <div style="min-width:0"><h4>${p.pinned?'★ ':''}${esc(p.name)}</h4><div class="chips"><span class="chip">${p.opened?'Current':'Inactive'}</span><span class="chip svc">${esc(p.service)}</span><span class="chip">${esc(p.group)}</span></div>
+ <div class="meta">• ${p.opened?'Opened in this browser':'Not verified — open & sign in'}<br>Last active: ${esc(p.last)} · Keep-Alive: Off · ${esc(p.mode)}</div></div>
+ ${multi?`<input type="checkbox" style="width:26px;height:26px;margin-left:auto" ${selected.has(p.id)?'checked':''} onchange="toggleSel(${p.id},this.checked)">`:`<button class="menu" onclick="openMenu(${i})" aria-label="Options">⋮</button>`}</div>`}
+function render(){
+ let q=(document.getElementById('search').value||'').toLowerCase();
+ let list=S.profiles.map((p,i)=>[p,i]).filter(([p])=>(tab==='All'||p.group===tab)&&p.name.toLowerCase().includes(q));
+ list.sort((a,b)=>(b[0].pinned-a[0].pinned));
+ document.getElementById('acct-list').innerHTML=list.length?list.map(([p,i])=>`<div onclick="if(!multi&&event.target.tagName!=='BUTTON')openProfile(${i})">${card(p,i)}</div>`).join(''):'<div class="card note">No account here yet.<br>Tap + Add Account, or choose another tab.</div>';
+ document.getElementById('home-list').innerHTML=S.profiles.map((p,i)=>`<div onclick="if(event.target.tagName!=='BUTTON')openProfile(${i})">${card(p,i)}</div>`).join('');
+ let ac=document.getElementById('acct-count');if(ac)ac.textContent=S.profiles.length+'/32 profiles';document.getElementById('your-accounts').textContent=`Your Accounts (${S.profiles.length}/32)`;
+ let conn=S.profiles.filter(p=>p.opened).length;
+ document.getElementById('st-total').textContent=S.profiles.length+'/32';
+ document.getElementById('st-conn').textContent=conn;
+ document.getElementById('st-off').textContent=S.profiles.length-conn;
+ document.getElementById('tabs').innerHTML=['All','Work','Personal','Labour'].map(t=>`<button class="${tab===t?'on':''}" onclick="tab='${t}';render()">${t}</button>`).join('');
+ document.getElementById('delmulti').textContent=multi?`Delete selected (${selected.size})`:'Delete Multiple';
+}
+function openProfile(i){let p=S.profiles[i];p.opened=true;p.last=new Date().toLocaleString();save();render();
+ window.open(p.service==='Custom'?p.url:SERVICES[p.service],'_blank')}
+function openAdd(){editing=null;document.getElementById('dlg-title').textContent='Add Account';
+ ['f-name','f-url'].forEach(id=>document.getElementById(id).value='');dlg.showModal()}
+function saveProfile(){let name=document.getElementById('f-name').value.trim();if(!name)return toast('Name needed');
+ let svc=document.getElementById('f-service').value,url=document.getElementById('f-url').value.trim();
+ if(svc==='Custom'&&!/^https:\/\//.test(url))return toast('Custom URL must start with https://');
+ if(editing===null){if(S.profiles.length>=32)return toast('Maximum 32 profiles');
+  S.profiles.push({id:Date.now(),name,service:svc,group:document.getElementById('f-group').value,url,opened:false,last:'Never',pinned:false,mode:'Mobile'})}
+ else Object.assign(S.profiles[editing],{name,service:svc,group:document.getElementById('f-group').value,url});
+ save();dlg.close();render();toast('Saved')}
+function openMenu(i){current=i;let p=S.profiles[i];document.getElementById('menu-title').textContent=p.name;
+ document.getElementById('menu-items').innerHTML=`
+ <button onclick="menu.close();openProfile(${i})">Open / Switch to This Account</button>
+ <button onclick="editProfile(${i})">Edit name / service / group</button>
+ <button onclick="cloneProfile(${i})">Clone (new empty profile, login not copied)</button>
+ <button onclick="S.profiles[${i}].pinned=!S.profiles[${i}].pinned;save();menu.close();render()">${p.pinned?'Unpin':'Pin'} profile</button>
+ <button onclick="S.profiles[${i}].mode=S.profiles[${i}].mode==='Mobile'?'Desktop':'Mobile';save();menu.close();render()">Mode: ${p.mode} (tap to switch)</button>
+ <button class="danger" onclick="if(confirm('Delete ${esc(p.name)}?')){S.profiles.splice(${i},1);save();menu.close();render()}">Delete profile</button>`;
+ menu.showModal()}
+function editProfile(i){menu.close();editing=i;let p=S.profiles[i];document.getElementById('dlg-title').textContent='Edit Account';
+ document.getElementById('f-name').value=p.name;document.getElementById('f-service').value=p.service;
+ document.getElementById('f-group').value=p.group;document.getElementById('f-url').value=p.url||'';dlg.showModal()}
+function cloneProfile(i){if(S.profiles.length>=32)return toast('Maximum 32 profiles');let p=S.profiles[i];
+ S.profiles.push({...p,id:Date.now(),name:p.name+' copy',opened:false,last:'Never'});save();menu.close();render();toast('Cloned — login not copied')}
+function toggleMulti(){if(multi&&selected.size){if(!confirm('Delete '+selected.size+' profiles?'))return;
+  S.profiles=S.profiles.filter(p=>!selected.has(p.id));selected.clear();save()}
+ multi=!multi;render()}
+function toggleSel(id,on){on?selected.add(id):selected.delete(id);render()}
+function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='museverse-profiles.json';a.click()}
+function importData(e){let f=e.target.files[0];f.text().then(t=>{let d=JSON.parse(t);if(!Array.isArray(d.profiles))throw 0;
+ S={profiles:d.profiles.slice(0,32).map((p,i)=>({id:+p.id||Date.now()+i,name:String(p.name||'Profile').slice(0,80),service:SERVICES[p.service]||p.service==='Custom'?p.service:'Muse',group:['Work','Personal','Labour'].includes(p.group)?p.group:'Personal',url:/^https:\/\//.test(p.url||'')?p.url:'',opened:!!p.opened,last:String(p.last||'Never'),pinned:!!p.pinned,mode:p.mode==='Desktop'?'Desktop':'Mobile'})),prompts:Array.isArray(d.prompts)?d.prompts.map(String):[],tasks:Array.isArray(d.tasks)?d.tasks.filter(x=>x&&x.t).map(x=>({t:String(x.t),done:!!x.done})):[],theme:d.theme==='light'?'light':'dark'};
+ save();applyTheme();render();toast('Imported')}).catch(()=>toast('Import failed'))}
+applyTheme();
+if(location.hash==='#accounts')go('accounts');else go('home');
+</script></body></html>
