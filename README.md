@@ -1,25 +1,16 @@
-# Museverse v15 — DeepSeek suggestions
+# Museverse v16 — simple
+Single-file website. Put index.html in repo root, GitHub Settings > Pages > main/root.
+Publish/deploy: main admin only. Fake test data only in this package — no real password.
 
-Single-file website. Put `index.html` in repo root → GitHub Settings > Pages > main / root. Publish/deploy: main admin only. Fake test data only — no real password in this package.
-
-## v15 changes
-- Worker PBKDF2: 600,000 rounds run in a Web Worker (page stays responsive), main-thread fallback. Old 210,000-round blobs still unlock.
-- Remember CryptoKey in IndexedDB: non-extractable derived key stored as {key,saved}; old plain-key records still read. Remember ON by default + warning; Forget device deletes it.
-- Chip/onboarding: group chips + first-run "Start in 3 steps" panel on Home (dismiss stored).
-- One status: header badge + Accounts header vaultChip, both exact "Vault locked/unlocked · Remember ON/OFF · Sync …" with aria-label "Vault status: …", updated together.
-- Sync secret: token sent in POST body only, never in URL; Apps Script doGet refuses, doPost handles push/pull, blob string/object both accepted.
-- 44px touch targets: buttons, chips, nav/tab, tool summaries, search, inputs, select boxes, checkboxes.
-- Home duplicate removed: Home stats no longer copy Accounts stats (accounts + not-opened only).
-- Tools long-press Lock: long-press Tools tab/topnav (600ms) locks Vault; visible "Lock Vault now" button in Tools too.
-- Copy toast: "Email/Password copied ✓" toast + button change; clipboard-blocked toast fallback.
-- Badge verify: grep vaultChip / "Vault status" / exact badge text in index.html (see report).
-
-## Design / features
-Charcoal/amber, tabs Home/Accounts/Tools/More, accounts-first, tools collapse, one "+ Add account",
-Search, provider icon secondary, honest Not opened/Opened, long name full, serial icon badge, 360px mobile,
-add/edit/clone/pin/delete-multiple/max 32, local backup, encrypted Vault (AES-256-GCM, salt/IV/ciphertext only),
-Sheet sync encrypted blob only via private Apps Script (Execute as Me, Access Only myself, long TOKEN).
+## How it works
+- ONE super-admin password locks the whole app. No separate vault page/tab.
+- Profile cards show email + masked password with Show (15s) / Copy email / Copy password, right on the card.
+- Everything (profiles, email/password, tools) is encrypted together: PBKDF2-SHA256 600,000 rounds (Web Worker) + AES-256-GCM. Only salt/IV/ciphertext is stored. Old 210,000-round blobs still unlock; new saves use 600,000.
+- Spreadsheet sync: only the encrypted blob goes to your Google Sheet via private Apps Script (apps-script.gs: Execute as Me, Access Only myself, change TOKEN to a long random value, paste URL+token in More). Token travels in POST body only. Auto-import on open, conflict-safe (nothing overwritten silently).
+- Remember this device (simple checkbox, ON by default): non-extractable CryptoKey in IndexedDB auto-unlocks this browser profile. Warning shown; Forget this device removes it.
+- Removed: vault chip, onboarding panel, status badge. Tabs Home/Accounts/Tools/More, charcoal/amber, 360px mobile, 44px targets, Search, one "+ Add account", tools collapse, add/edit/clone (login never copied)/pin/delete-multiple/max 32, encrypted backup export/import, copy toast, auto-lock 10 min.
 
 ## Limits
-Website cannot isolate same-service logins — use separate browser profiles.
-Screenshots are PIL renders matching HTML, not device captures. Forgot master password = unrecoverable.
+- Cookie limit: a website cannot keep separate cookies/logins for the same service. Two Muse accounts here share the same browser login — use a separate browser profile per login needed at the same time.
+- Forgot super-admin password = encrypted data cannot be recovered. The spreadsheet cannot help.
+- Screenshots are PIL renders matching the HTML, not device captures.
