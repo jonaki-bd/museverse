@@ -1,29 +1,25 @@
-# Museverse v14 — production final
+# Museverse v15 — DeepSeek suggestions
 
-Single-file website. Put `index.html` in repo root → GitHub Settings > Pages > main / root. Publish/deploy: main admin only.
+Single-file website. Put `index.html` in repo root → GitHub Settings > Pages > main / root. Publish/deploy: main admin only. Fake test data only — no real password in this package.
 
-## Design
-Charcoal/amber, no teal. Tabs Home / Accounts / Tools / More (mobile bottom, desktop top bar).
-Accounts collapse tools, one "+ Add account" in header, Search on Accounts, provider icon secondary,
-honest "Not opened / Opened" chip (Ready), long name full, serial only icon badge, true 360px mobile.
+## v15 changes
+- Worker PBKDF2: 600,000 rounds run in a Web Worker (page stays responsive), main-thread fallback. Old 210,000-round blobs still unlock.
+- Remember CryptoKey in IndexedDB: non-extractable derived key stored as {key,saved}; old plain-key records still read. Remember ON by default + warning; Forget device deletes it.
+- Chip/onboarding: group chips + first-run "Start in 3 steps" panel on Home (dismiss stored).
+- One status: header badge + Accounts header vaultChip, both exact "Vault locked/unlocked · Remember ON/OFF · Sync …" with aria-label "Vault status: …", updated together.
+- Sync secret: token sent in POST body only, never in URL; Apps Script doGet refuses, doPost handles push/pull, blob string/object both accepted.
+- 44px touch targets: buttons, chips, nav/tab, tool summaries, search, inputs, select boxes, checkboxes.
+- Home duplicate removed: Home stats no longer copy Accounts stats (accounts + not-opened only).
+- Tools long-press Lock: long-press Tools tab/topnav (600ms) locks Vault; visible "Lock Vault now" button in Tools too.
+- Copy toast: "Email/Password copied ✓" toast + button change; clipboard-blocked toast fallback.
+- Badge verify: grep vaultChip / "Vault status" / exact badge text in index.html (see report).
 
-## Real features (localStorage)
-Add/edit/clone (login never copied)/pin/delete-multiple/max 32, search + All/Work/Personal/Labour,
-open official service, collapsed tools (planner/prompts/broadcast/title/focus), local backup export/import.
-
-## Vault
-More → Vault. Setup/lock/wrong/unlock/forgot/sync/import states.
-PBKDF2-SHA256 600,000 (old 210,000-round blobs still unlock; new saves 600,000) + AES-256-GCM in browser; only salt/IV/ciphertext saved;
-master password never sent/stored; Remember ON on this device by default + warning; Forget device turns it off; Forget device;
-auto-lock countdown; Show 15s; Copy status; badge Locked/Unlocked · Remember · Sync.
-Forgot master = unrecoverable. Account cards show encrypted email/password with Copy/Show only while Vault is unlocked; locked cards show no secret. Add/edit account saves email/password only into the encrypted Vault.
-
-## Sheet sync (private Apps Script)
-Encrypted blob only. Create a Sheet, Extensions > Apps Script, paste `apps-script.gs`,
-set a long TOKEN, Deploy > Web app > Execute as: Me, Access: Only myself.
-Paste the /exec URL + token in Vault sync. Treat URL+token as secret.
-Empty URL = sync not set up; paste the private Apps Script URL + token to enable sync.
+## Design / features
+Charcoal/amber, tabs Home/Accounts/Tools/More, accounts-first, tools collapse, one "+ Add account",
+Search, provider icon secondary, honest Not opened/Opened, long name full, serial icon badge, 360px mobile,
+add/edit/clone/pin/delete-multiple/max 32, local backup, encrypted Vault (AES-256-GCM, salt/IV/ciphertext only),
+Sheet sync encrypted blob only via private Apps Script (Execute as Me, Access Only myself, long TOKEN).
 
 ## Limits
 Website cannot isolate same-service logins — use separate browser profiles.
-Screenshots are PIL renders matching HTML (headless Chromium blocked in VM), not device captures.
+Screenshots are PIL renders matching HTML, not device captures. Forgot master password = unrecoverable.

@@ -15,7 +15,7 @@ a{color:var(--amber)}button,input,select,textarea{font:inherit}button{cursor:poi
 .topbar-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 18px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px}.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--amber),var(--indigo));display:grid;place-items:center;color:#0b1020;font-size:18px}
 .vaultbadge{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#3a2226;color:#fecaca;border:1px solid #6b3038}.vaultbadge.open{background:#3a2f10;color:#fde68a;border-color:#f5b921}.warn{background:#3a2a12;border:1px solid #b45309;color:#fde68a;border-radius:14px;padding:14px 16px;margin:14px 0}.secret{font-family:ui-monospace,monospace;overflow-wrap:anywhere}.ver{font-size:12px;font-weight:700;color:#0b1020;background:var(--orange);border-radius:999px;padding:2px 9px}
-.topnav{display:none;gap:6px;margin-left:8px}.topnav button,.tabbar button{background:none;border:0;color:var(--muted);padding:10px 14px;border-radius:12px;font-weight:650}
+.topnav{display:none;gap:6px;margin-left:8px}.topnav button,.tabbar button{background:none;border:0;color:var(--muted);padding:10px 14px;border-radius:12px;font-weight:650;min-height:44px;min-width:44px}
 .topnav button[aria-current="page"],.tabbar button[aria-current="page"]{background:var(--panel2);color:var(--text)}
 .top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
 .btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 16px;font-weight:650;min-height:44px}
@@ -26,7 +26,7 @@ h1{font-size:32px;margin:4px 0 2px}h2{font-size:22px;margin:0 0 8px}.sub{color:v
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
 .search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 14px}
 .search input{flex:1;background:none;border:0;color:var(--text);padding:12px 0;min-height:44px}.search input:focus{outline:none}.search:focus-within{outline:3px solid var(--amber);outline-offset:2px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:8px 16px;font-weight:650;min-height:40px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:8px 16px;font-weight:650;min-height:44px;min-width:44px}
 .chip[aria-pressed="true"]{background:var(--text);color:#16181d;border-color:var(--text)}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--indigo);border-radius:var(--radius);padding:18px}
@@ -40,10 +40,10 @@ h1{font-size:32px;margin:4px 0 2px}h2{font-size:22px;margin:0 0 8px}.sub{color:v
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tag{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
 .tag.provider{color:#0b1020;border:0}.tag.Muse{background:var(--amber)}.tag.ChatGPT{background:var(--green)}.tag.Gemini{background:var(--blue)}.tag.Claude{background:var(--orange)}.tag.Other{background:var(--indigo)}.tag.ready{background:transparent;color:var(--muted);border:1px solid var(--line)}.tag.opened{background:#f5b921;color:#241a02;border:0}
 .card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.card-actions .btn{flex:1}
-.selectbox{width:24px;height:24px;accent-color:var(--amber)}
+.selectbox{width:44px;height:44px;accent-color:var(--amber)} .onboard{border:1px solid var(--amber);background:#2a2110;border-radius:var(--radius);padding:18px;margin:16px 0} .onboard ol{margin:8px 0;padding-left:22px} .lockbtn{margin-left:auto}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}
 details.tool{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin:12px 0}
-details.tool summary{padding:18px 20px;font-weight:750;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.tool summary{min-height:44px;padding:18px 20px;font-weight:750;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
 details.tool summary::-webkit-details-marker{display:none}details.tool summary::after{content:"▸";color:var(--muted)}
 details.tool[open ] summary::after{content:"▾"}details.tool .body{padding:0 20px 20px}
 label{display:block;font-weight:650;margin:12px 0 4px}input[type=text],input[type=url],input[type=email],input[type=password],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;min-height:44px}
@@ -62,7 +62,7 @@ textarea{min-height:90px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14
 <body>
 <a class="skip" href="#main">Skip to accounts</a>
 <header class="topbar"><div class="topbar-in">
-  <div class="brand"><span class="logo" aria-hidden="true">▶</span>Museverse <span class="ver">v14</span> <span class="vaultbadge" id="vaultBadge">Vault locked · Remember ON · Sync idle</span></div>
+  <div class="brand"><span class="logo" aria-hidden="true">▶</span>Museverse <span class="ver">v15</span> <span class="vaultbadge" id="vaultBadge">Vault locked · Remember ON · Sync idle</span></div>
   <nav class="topnav" aria-label="Main" id="topnav"></nav>
   <div class="top-actions"><button class="btn primary" id="addTop">+ Add account</button></div>
 </div></header>
@@ -72,12 +72,14 @@ textarea{min-height:90px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14
   <section id="view-home" aria-labelledby="h-home">
     <h1 id="h-home">Home</h1>
     <p class="sub">Your accounts at a glance. Add is in the header, Search is on Accounts.</p>
+    <div class="onboard hidden" id="onboard"><h2>Start in 3 steps</h2><ol><li>Add your accounts (header button).</li><li>More → Vault: create a master password, save email/password encrypted.</li><li>Optional: set up private Sheet sync in Vault.</li></ol><p class="note">No real password is in this package. Forgot master password = no recovery.</p><div class="row"><button class="btn primary" onclick="go('more')">Set up Vault</button><button class="btn" id="onboardDone">Got it</button></div></div>
     <div class="stats" id="homeStats" aria-live="polite"></div>
     <div class="panel"><h2>Not opened yet</h2><div id="homeNotOpened"></div><div class="row"><button class="btn primary" onclick="go('accounts')">Open Accounts</button><button class="btn" onclick="go('more')">Vault in More</button></div></div>
-    <p class="note">Vault: <span class="vaultbadge">Vault locked · Remember ON · Sync idle</span> — unlock in More to show email and password on account cards.</p>
+    <p class="note">Unlock Vault in More to show email and password on account cards. Status is in the header badge.</p>
   </section>
   <section id="view-accounts" class="hidden" aria-labelledby="h-accounts">
     <h1 id="h-accounts">Accounts</h1>
+    <p class="row"><span class="vaultbadge" id="vaultChip" role="status" aria-label="Vault status: Vault locked · Remember ON · Sync idle">Vault locked · Remember ON · Sync idle</span></p>
     <p class="sub">All your Muse accounts, one place. Tap Open to sign in on the service itself — passwords stay only in the encrypted Vault under More, never plain.</p>
     <div class="stats" id="stats" aria-live="polite"></div>
     <div class="toolbar">
@@ -107,7 +109,7 @@ textarea{min-height:90px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14
 
   <!-- TOOLS, COLLAPSED -->
   <section id="view-tools" class="hidden" aria-labelledby="h-tools">
-    <h1 id="h-tools">Tools</h1><p class="sub">Everything is folded away. Open only what you need.</p>
+    <h1 id="h-tools">Tools</h1><p class="sub">Everything is folded away. Open only what you need. Long-press Tools tab (or tap Lock) to lock Vault fast.</p><div class="row"><button class="btn danger" id="toolsLock">🔒 Lock Vault now</button></div>
     <details class="tool"><summary>Planner</summary><div class="body">
       <label for="taskIn">New task</label><input id="taskIn" type="text" placeholder="Write a task…">
       <div class="row"><button class="btn primary" id="taskAdd">Add task</button></div><ul id="taskList"></ul></div></details>
@@ -135,22 +137,21 @@ textarea{min-height:90px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14
 
   <!-- VAULT + BACKUP -->
   <section id="view-backup" class="hidden" aria-labelledby="h-backup">
-    <p><button class="btn" onclick="go('more')">← More</button></p><h1 id="h-backup">Vault <span class="vaultbadge" id="vaultBadge2">Vault locked · Remember ON · Sync idle</span></h1>
+    <p><button class="btn" onclick="go('more')">← More</button></p><h1 id="h-backup">Vault</h1>
     <p class="sub">Encrypted email + password per profile. Master password stays in this browser — never sent anywhere.</p>
     <div class="warn" role="alert"><b>Recovery warning:</b> forget the master password and the vault cannot be recovered — not by Museverse, not from the Sheet. The Sheet only holds an encrypted blob.</div>
-    <p class="note" id="vaultStatus" aria-live="polite"><span class="vaultbadge" id="vaultStatusBadge">Vault locked · Remember ON · Sync idle</span></p>
     <div class="panel" id="vaultSetup">
       <h2 id="vaultSetupTitle">Create master password</h2>
-      <p class="note">Browser crypto: PBKDF2-SHA256 (600,000 rounds) + AES-256-GCM. Only salt, IV and ciphertext are saved. Old 210,000-round blobs still unlock; new saves use 600,000.</p>
+      <p class="note">Browser crypto: PBKDF2-SHA256 (600,000 rounds, in a Web Worker so the page stays responsive) + AES-256-GCM. Only salt, IV and ciphertext are saved. Old 210,000-round blobs still unlock; new saves use 600,000.</p>
       <label for="master1">Master password (min 8 characters)</label><input id="master1" type="password" autocomplete="new-password">
       <label for="master2">Repeat master password</label><input id="master2" type="password" autocomplete="new-password">
-      <label style="font-weight:500"><input type="checkbox" id="rememberDevice" checked style="width:22px;height:22px;vertical-align:-5px"> Remember on this device — <b>ON</b>. Warning: anyone using this browser profile can auto-unlock the vault</label>
+      <label style="font-weight:500"><input type="checkbox" id="rememberDevice" checked style="width:28px;height:28px;min-width:44px;min-height:44px;vertical-align:-14px"> Remember on this device — <b>ON</b>. Warning: anyone using this browser profile can auto-unlock the vault</label>
       <div class="row"><button class="btn primary" id="vaultCreate">Create encrypted vault</button></div>
     </div>
     <div class="panel hidden" id="vaultUnlock">
       <h2>Unlock vault</h2>
       <label for="masterUnlock">Master password</label><input id="masterUnlock" type="password" autocomplete="current-password">
-      <label style="font-weight:500"><input type="checkbox" id="rememberDevice2" checked style="width:22px;height:22px;vertical-align:-5px"> Remember on this device — <b>ON</b>. Warning: anyone on this browser profile can auto-unlock</label>
+      <label style="font-weight:500"><input type="checkbox" id="rememberDevice2" checked style="width:28px;height:28px;min-width:44px;min-height:44px;vertical-align:-14px"> Remember on this device — <b>ON</b>. Warning: anyone on this browser profile can auto-unlock</label>
       <div class="row"><button class="btn primary" id="vaultOpen">Unlock</button><button class="btn" id="vaultForget">Forget this device</button><button class="btn danger" id="vaultForgot">Forgot master password?</button></div><div class="warn hidden" id="forgotBox" role="alert"><b>Forgot = no recovery.</b> Nobody can reset it — not Museverse, not the Sheet. Only option: erase this vault and set up again (saved secrets lost). <div class="row"><button class="btn danger" id="vaultReset">Erase vault &amp; set up again</button></div></div>
       <p class="note" id="vaultMsg" aria-live="polite"></p>
     </div>
@@ -160,9 +161,9 @@ textarea{min-height:90px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14
       <div class="panel"><h2>Add / update encrypted login</h2><label for="vProfile">Profile name (match account card)</label><input id="vProfile" type="text" placeholder="Account name"><label for="vService">Provider</label><select id="vService"><option>Muse</option><option>ChatGPT</option><option>Gemini</option><option>Claude</option><option>Other</option></select><label for="vEmail">Email</label><input id="vEmail" type="email" autocomplete="off"><label for="vPass">Password</label><input id="vPass" type="password" autocomplete="new-password"><div class="row"><button class="btn primary" id="vaultAddEntry">Save encrypted login</button></div></div><div class="grid" id="vaultCards"></div>
     </div>
     <div class="panel"><h2>Sheet sync — encrypted blob only</h2>
-      <p class="note">Private Apps Script (deploy: only me) stores one blob in a Sheet cell. This page sends/receives <b>ciphertext only</b> — no master password, no plain email/password. Treat the script URL like a secret and check a token inside the script.</p>
+      <p class="note">Private Apps Script (deploy: only me) stores one blob in a Sheet cell. This page sends/receives <b>ciphertext only</b> — no master password, no plain email/password. Treat URL + token like secrets: token is sent in the POST body, never in the URL. Check the token inside the script.</p>
       <label for="scriptUrl">Private Apps Script URL</label><input id="scriptUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec"><label for="scriptToken">Sync token (same as in Apps Script)</label><input id="scriptToken" type="password" autocomplete="off" placeholder="long random token">
-      <label style="font-weight:500"><input type="checkbox" id="autoImport" style="width:22px;height:22px;vertical-align:-5px"> Auto-import newer blob on open (still locked until master password)</label>
+      <label style="font-weight:500"><input type="checkbox" id="autoImport" style="width:28px;height:28px;min-width:44px;min-height:44px;vertical-align:-14px"> Auto-import newer blob on open (still locked until master password)</label>
       <div class="row"><button class="btn primary" id="syncPush">Push encrypted blob</button><button class="btn" id="syncPull">Pull / import blob</button></div>
       <p class="note" id="syncMsg" aria-live="polite">Sync status: idle · Remember ON on this device.</p>
       <div class="warn hidden" id="conflictBox" role="alert"><b>Sync conflict:</b> <span id="conflictText"></span><div class="row"><button class="btn primary" id="conflictKeep">Keep local blob</button><button class="btn danger" id="conflictReplace">Replace with incoming (stays locked)</button></div></div>
@@ -180,7 +181,7 @@ textarea{min-height:90px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14
 
   <!-- ABOUT -->
   <section id="view-about" class="hidden" aria-labelledby="h-about">
-    <p><button class="btn" onclick="go('more')">← More</button></p><h1 id="h-about">About</h1><p class="sub">Museverse <span class="ver">v14</span> — production.</p>
+    <p><button class="btn" onclick="go('more')">← More</button></p><h1 id="h-about">About</h1><p class="sub">Museverse <span class="ver">v15</span> — production.</p>
     <div class="panel"><h2>Atlas Explained</h2>
       <div class="row"><button class="btn primary" onclick="window.open('https://www.youtube.com/@AtlasExplainedDaily','_blank')"><span class="cta-click">▶ Click to watch Atlas Explained videos</span><span class="cta-tap">▶ Tap to watch Atlas Explained videos</span></button>
       <button class="btn" onclick="window.open('https://www.youtube.com/@AtlasExplainedDaily','_blank')">Subscribe on YouTube — Atlas Explained</button></div>
@@ -212,11 +213,11 @@ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>go(b.dataset.v
 function go(v){view=(v==="backup"||v==="about")?"more":v;ALLVIEWS.forEach(x=>document.getElementById("view-"+x).classList.toggle("hidden",x!==v));renderNav();document.getElementById("main").focus({preventScroll:true});window.scrollTo(0,0)}
 function visible(){return S.profiles.filter(p=>(group==="All"||p.group===group)&&(p.name+" "+p.service+" "+p.group).toLowerCase().includes(query))}
 function secretHTML(p){if(!window.__vaultEntries)return `<p class="meta">🔒 Email/password encrypted — unlock Vault in More to copy/show.</p>`;const e=window.__vaultEntries.find(x=>x.profile===p.name&&x.service===p.service);if(!e)return `<p class="meta">No encrypted login saved for this account yet. Edit account or add it in Vault.</p>`;const i=window.__vaultEntries.indexOf(e);return `<label>Email</label><p class="secret">${esc(e.email)}</p><label>Password</label><p class="secret" id="ap${i}">••••••••••</p><div class="row"><button class="btn" data-acopy="${i}:email">Copy email</button><button class="btn" data-ashow="${i}">Show</button><button class="btn" data-acopy="${i}:pass">Copy password</button></div>`}
-function bindSecrets(){document.querySelectorAll("[data-ashow]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ashow;let n=15;const el=document.getElementById("ap"+i);if(el)el.textContent=window.__vaultEntries[i].pass;b.textContent="Hide in "+n+"s";const t=setInterval(()=>{n--;if(n<=0){clearInterval(t);if(el)el.textContent="••••••••••";b.textContent="Show"}else b.textContent="Hide in "+n+"s"},1000)});document.querySelectorAll("[data-acopy]").forEach(b=>b.onclick=async()=>{const[i,f]=b.dataset.acopy.split(":");await navigator.clipboard.writeText(window.__vaultEntries[+i][f]);b.textContent="Copied ✓";toast((f==="pass"?"Password":"Email")+" copied.");setTimeout(()=>render(),1800)})}
+function bindSecrets(){document.querySelectorAll("[data-ashow]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ashow;let n=15;const el=document.getElementById("ap"+i);if(el)el.textContent=window.__vaultEntries[i].pass;b.textContent="Hide in "+n+"s";const t=setInterval(()=>{n--;if(n<=0){clearInterval(t);if(el)el.textContent="••••••••••";b.textContent="Show"}else b.textContent="Hide in "+n+"s"},1000)});document.querySelectorAll("[data-acopy]").forEach(b=>b.onclick=async()=>{const[i,f]=b.dataset.acopy.split(":");try{await navigator.clipboard.writeText(window.__vaultEntries[+i][f]);b.textContent="Copied ✓";toast((f==="pass"?"Password":"Email")+" copied ✓");setTimeout(()=>render(),1800)}catch(e){toast("Copy blocked by browser — long-press to copy manually.")}})}
 function render(){
  const opened=S.profiles.filter(p=>p.opened).length;
  document.getElementById("stats").innerHTML=`<div class="stat"><b>${S.profiles.length}/${MAX}</b><span>accounts</span></div><div class="stat"><b>${opened}</b><span>opened</span></div><div class="stat"><b>${S.profiles.length-opened}</b><span>not opened</span></div>`;
- document.getElementById("homeStats").innerHTML=document.getElementById("stats").innerHTML;
+ document.getElementById("homeStats").innerHTML=`<div class="stat"><b>${S.profiles.length}/${MAX}</b><span>accounts</span></div><div class="stat"><b>${S.profiles.length-opened}</b><span>not opened yet</span></div>`;
  document.getElementById("homeNotOpened").innerHTML=S.profiles.filter(p=>!p.opened).map(p=>`<p class="meta">◎ ${esc(p.name)} · ${esc(p.service)} · <b>Not opened</b></p>`).join("")||'<p class="note">All accounts opened.</p>';
  document.getElementById("groupChips").innerHTML=["All","Work","Personal","Labour"].map(g=>`<button class="chip" data-g="${g}" aria-pressed="${group===g}">${g}</button>`).join("");
  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{group=b.dataset.g;render()});
@@ -294,30 +295,36 @@ let vaultKey=null,vaultEntries=null,vaultTimer=null,lockLeft=300,lockTick=null,r
 const $=id=>document.getElementById(id);
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-async function derive(master,salt,iterations){iterations=iterations||600000;const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(master),"PBKDF2",false,["deriveKey"]);
- return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iterations,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+// PBKDF2 in a Web Worker so 600k rounds do not freeze the page; fallback to main thread.
+let _wk=null,_wkId=0;const _wkWait={};
+function pbkdf2Worker(){if(_wk)return _wk;const src=`onmessage=async e=>{try{const{master,salt,iterations,id}=e.data;const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(master),"PBKDF2",false,["deriveKey"]);const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:new Uint8Array(salt),iterations,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);postMessage({id,key})}catch(err){postMessage({id:e.data.id,error:String(err)})}}`;
+ _wk=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));
+ _wk.onmessage=e=>{const{id,key,error}=e.data;const w=_wkWait[id];delete _wkWait[id];if(w)error?w.reject(new Error(error)):w.resolve(key)};return _wk}
+async function derive(master,salt,iterations){iterations=iterations||600000;
+ try{const id=++_wkId;return await new Promise((resolve,reject)=>{_wkWait[id]={resolve,reject};pbkdf2Worker().postMessage({master,salt:[...salt],iterations,id})})}
+ catch(e){const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(master),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}}
 async function vaultSave(){const blob=JSON.parse(localStorage.getItem(VKEY));const iv=crypto.getRandomValues(new Uint8Array(12));
  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},vaultKey,new TextEncoder().encode(JSON.stringify(vaultEntries)));
  localDirty=true;localStorage.setItem(VKEY,JSON.stringify({v:1,kdf:"PBKDF2-SHA256-600k",iter:600000,cipher:"AES-256-GCM",salt:blob.salt,iv:b64(iv),ct:b64(ct),updated:Date.now()}));vaultUI()}
-function vaultBadge(){const open=!!vaultEntries;["vaultBadge","vaultBadge2"].forEach(id=>{const e=$(id);if(e){e.textContent=(open?"Vault unlocked":"Vault locked")+" · Remember "+(rememberOn?"ON":"OFF")+" · Sync "+syncState+"";e.classList.toggle("open",open)}});
- const st=$("vaultStatusBadge");if(st){st.textContent=(open?"Vault unlocked":"Vault locked")+" · Remember "+(rememberOn?"ON":"OFF")+" · Sync "+syncState+"";st.classList.toggle("open",open)}}
+function vaultBadge(){const open=!!vaultEntries;const t=(open?"Vault unlocked":"Vault locked")+" · Remember "+(rememberOn?"ON":"OFF")+" · Sync "+syncState;["vaultBadge","vaultChip"].forEach(id=>{const e=$(id);if(e){e.textContent=t;e.classList.toggle("open",open);e.setAttribute("aria-label","Vault status: "+t)}})}
 function setSync(v){syncState=v;vaultBadge()}
 function vaultUI(){window.__vaultEntries=vaultEntries;const has=!!localStorage.getItem(VKEY);$("vaultSetup").classList.toggle("hidden",has);$("vaultUnlock").classList.toggle("hidden",!has||!!vaultEntries);$("vaultBody").classList.toggle("hidden",!vaultEntries);vaultBadge();render();
  if(vaultEntries){$("vaultCards").innerHTML=vaultEntries.map((e,i)=>`<article class="card" data-provider="${esc(e.service)}"><p class="name">${esc(e.profile)}</p><div class="tags"><span class="tag provider ${esc(e.service)}">${esc(e.service)}</span><span class="tag">ENCRYPTED</span></div>
  <label>Email</label><p class="secret" id="ve${i}">${esc(e.email)}</p><div class="row"><button class="btn" data-vcopy="${i}:email">Copy email</button></div>
  <label>Password</label><p class="secret" id="vp${i}">••••••••••</p><div class="row"><button class="btn" data-vshow="${i}">Show</button><button class="btn" data-vcopy="${i}:pass">Copy password</button></div></article>`).join("");
  document.querySelectorAll("[data-vshow]").forEach(b=>b.onclick=()=>{const i=+b.dataset.vshow;let n=15;$("vp"+i).textContent=vaultEntries[i].pass;b.textContent="Hide in "+n+"s";const t=setInterval(()=>{n--;if(n<=0){clearInterval(t);if($("vp"+i))$("vp"+i).textContent="••••••••••";b.textContent="Show"}else b.textContent="Hide in "+n+"s"},1000)});
- document.querySelectorAll("[data-vcopy]").forEach(b=>b.onclick=async()=>{const[i,f]=b.dataset.vcopy.split(":");try{await navigator.clipboard.writeText(vaultEntries[+i][f]);b.textContent="Copied ✓";$("copyStatus").textContent="Copy status: "+f+" copied at "+new Date().toLocaleTimeString();toast((f==="pass"?"Password":"Email")+" copied.");setTimeout(()=>b.textContent=f==="pass"?"Copy password":"Copy email",2000)}catch(e){$("copyStatus").textContent="Copy status: clipboard blocked by browser"}});}}
+ document.querySelectorAll("[data-vcopy]").forEach(b=>b.onclick=async()=>{const[i,f]=b.dataset.vcopy.split(":");try{await navigator.clipboard.writeText(vaultEntries[+i][f]);b.textContent="Copied ✓";$("copyStatus").textContent="Copy status: "+f+" copied at "+new Date().toLocaleTimeString();toast((f==="pass"?"Password":"Email")+" copied ✓");setTimeout(()=>b.textContent=f==="pass"?"Copy password":"Copy email",2000)}catch(e){$("copyStatus").textContent="Copy status: clipboard blocked by browser"}});}}
 function armAutoLock(){clearTimeout(vaultTimer);clearInterval(lockTick);lockLeft=300;const show=()=>{const e=$("lockCountdown");if(e)e.textContent=String(Math.floor(lockLeft/60)).padStart(2,"0")+":"+String(lockLeft%60).padStart(2,"0")};show();
  lockTick=setInterval(()=>{lockLeft--;show();if(lockLeft<=0)vaultLock("Auto-locked after 5 minutes.")},1000)}
 function vaultLock(msg){vaultKey=null;vaultEntries=null;clearInterval(lockTick);vaultUI();if(msg)$("vaultMsg").textContent=msg;toast("Vault locked.")}
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("museverse-vault",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function rememberKey(key){rememberOn=true;vaultBadge();try{const db=await idb();db.transaction("k","readwrite").objectStore("k").put(key,"device")}catch(e){}}
+async function rememberKey(key){rememberOn=true;vaultBadge();try{const db=await idb();db.transaction("k","readwrite").objectStore("k").put({key,saved:Date.now(),extractable:false},"device")}catch(e){}}
 async function forgetKey(){rememberOn=false;["rememberDevice","rememberDevice2"].forEach(id=>{if($(id))$(id).checked=false});try{const db=await idb();db.transaction("k","readwrite").objectStore("k").delete("device")}catch(e){}vaultBadge();$("vaultMsg").textContent="Forget done: Remember is OFF. Master password needed next time.";toast("This device forgotten. Remember OFF.")}
 async function tryRemember(){try{const db=await idb();const key=await new Promise(res=>{const q=db.transaction("k").objectStore("k").get("device");q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)});
- if(!key||!localStorage.getItem(VKEY))return;const blob=JSON.parse(localStorage.getItem(VKEY));
- const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(blob.iv)},key,unb64(blob.ct));
- vaultKey=key;rememberOn=true;vaultEntries=JSON.parse(new TextDecoder().decode(pt));armAutoLock();vaultUI();$("vaultMsg").textContent="Auto-unlocked on this remembered device."}catch(e){}}
+ const savedKey=key&&key.key?key.key:key;if(!savedKey||!localStorage.getItem(VKEY))return;const blob=JSON.parse(localStorage.getItem(VKEY));
+ const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(blob.iv)},savedKey,unb64(blob.ct));
+ vaultKey=savedKey;rememberOn=true;vaultEntries=JSON.parse(new TextDecoder().decode(pt));armAutoLock();vaultUI();$("vaultMsg").textContent="Auto-unlocked on this remembered device."}catch(e){}}
 $("vaultCreate").onclick=async()=>{const a=$("master1").value,b=$("master2").value;
  if(a.length<8)return toast("Master password: at least 8 characters.");if(a!==b)return toast("Master passwords do not match.");
  const salt=crypto.getRandomValues(new Uint8Array(16));vaultKey=await derive(a,salt);vaultEntries=[];
@@ -344,11 +351,11 @@ $("scriptUrl").onchange=saveSyncCfg;$("scriptToken").onchange=saveSyncCfg;$("aut
 $("syncPush").onclick=async()=>{saveSyncCfg();const blob=localStorage.getItem(VKEY);if(!blob)return toast("Create the vault first.");
  const url=$("scriptUrl").value.trim();
  if(!url){$("syncMsg").textContent="Sync setup needed: paste your private Apps Script URL + token first.";return}
- try{await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({blob,token:$("scriptToken").value.trim()})});
+ try{await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"push",blob:JSON.parse(blob),token:$("scriptToken").value.trim()})});
  localDirty=false;setSync("pushed");$("syncMsg").textContent="Encrypted blob pushed to your private Apps Script. Master password was not sent."}catch(e){$("syncMsg").textContent="Push failed — check the Apps Script URL/deployment. Local vault unchanged."}};
 async function syncPull(auto){saveSyncCfg();const url=$("scriptUrl").value.trim();let blob=null;
  if(!url){if(!auto)$("syncMsg").textContent="Sync setup needed: paste your private Apps Script URL + token first.";return}
- else{try{const r=await fetch(url+(url.includes("?")?"&":"?")+"token="+encodeURIComponent($("scriptToken").value.trim()));const d=await r.json();blob=d.blob||d}catch(e){if(!auto)$("syncMsg").textContent="Pull failed — check the Apps Script URL/deployment.";return}}
+ else{try{const r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"pull",token:$("scriptToken").value.trim()})});const d=await r.json();if(d.error)throw 0;blob=d.blob||d}catch(e){if(!auto)$("syncMsg").textContent="Pull failed — check the Apps Script URL/deployment.";return}}
  try{const incoming=typeof blob==="string"?JSON.parse(blob):blob;const local=JSON.parse(localStorage.getItem(VKEY)||"{}");
  if(!incoming.salt||!incoming.iv||!incoming.ct)throw 0;
  if(local.ct&&incoming.ct!==local.ct&&((incoming.updated||0)<=(local.updated||0)||localDirty)){pendingIncoming=incoming;setSync("conflict");
@@ -362,6 +369,15 @@ $("conflictKeep").onclick=()=>{pendingIncoming=null;$("conflictBox").classList.a
 $("conflictReplace").onclick=()=>{if(!pendingIncoming)return;vaultLock();localStorage.setItem(VKEY,JSON.stringify(pendingIncoming));pendingIncoming=null;localDirty=false;$("conflictBox").classList.add("hidden");setSync("replaced (locked)");vaultUI();$("syncMsg").textContent="Conflict resolved: incoming blob imported. Vault is locked — enter master password."};
 $("vaultExportBlob").onclick=()=>{const blob=localStorage.getItem(VKEY);if(!blob)return toast("Create the vault first.");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([blob],{type:"application/json"}));a.download="museverse-vault-blob.json";a.click();URL.revokeObjectURL(a.href);setSync("blob exported");$("syncMsg").textContent="Encrypted blob exported. It is useless without the master password."};
 $("vaultImportFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(async t=>{try{const d=JSON.parse(t);if(!d.salt||!d.iv||!d.ct)throw 0;pendingIncoming=d;$("conflictText").textContent="imported file blob — replace local vault blob?";$("conflictBox").classList.remove("hidden");setSync("import ready")}catch(_){setSync("import failed");$("syncMsg").textContent="Import failed: not an encrypted vault blob — nothing changed."}})};
+// onboarding (first run only)
+if(!localStorage.getItem("museverse-onboarded-v15"))$("onboard").classList.remove("hidden");
+$("onboardDone").onclick=()=>{localStorage.setItem("museverse-onboarded-v15","1");$("onboard").classList.add("hidden");toast("Ready — accounts are on the Accounts tab.")};
+$("toolsLock").onclick=()=>vaultLock("Locked from Tools.");
+// long-press Tools tab/topnav = quick Lock (600ms), normal tap still opens Tools (delegated, survives nav re-render)
+let _lpT=null,_lpLocked=false;
+document.addEventListener("pointerdown",e=>{if(e.target.closest('[data-view="tools"]')){_lpLocked=false;_lpT=setTimeout(()=>{_lpLocked=true;vaultLock("Locked by long-press on Tools.")},600)}});
+document.addEventListener("pointerup",()=>clearTimeout(_lpT));
+document.addEventListener("click",e=>{if(_lpLocked&&e.target.closest('[data-view="tools"]')){e.preventDefault();e.stopPropagation();_lpLocked=false}},true);
 vaultUI();(async()=>{if(syncCfg().auto&&syncCfg().url)await syncPull(true);await tryRemember()})();
 </script>
 </body>
